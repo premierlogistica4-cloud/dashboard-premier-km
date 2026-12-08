@@ -17,7 +17,7 @@
  const warehouseCode={'Premier':'1','Serbom':'6','Premier Brasília':'9'};
  let sources=[];let loading=false;let manualDraft=[];let data={estoque:[],multa:[],confronto:[]},active='',view='overview',cutoff='',warehouse='',system='',search='',status='',from='',until='',plate='',preview=null,busy=false,error='';
  const root=document.createElement('section');root.id='controlRoot';root.className='page';document.querySelector('main').append(root);
- const menus={estoque:['Visão geral','Posições detalhadas','Confronto Serbom × Premier','Evolução','Planilhas'],multa:['Visão geral','Multas por veículo','Planilhas']};
+ const menus={multa:['Visão geral','Multas por veículo','Planilhas']};
  document.querySelector('nav').insertAdjacentHTML('beforeend',Object.entries(menus).map(([k,t])=>'<button class="km-toggle frota-toggle" data-ct-toggle="'+k+'" aria-expanded="false" aria-controls="ctMenu'+k+'"><span>▣ Dashboard de '+(k==='estoque'?'Estoques':'Multas')+'</span><span class="km-chevron">⌄</span></button><div class="km-menu" id="ctMenu'+k+'" hidden>'+t.map((label,i)=>'<a role="button" tabindex="0" data-ct-page="'+k+'" data-ct-view="'+(['overview','detail','reconciliation','history','sheets'][i]||'sheets')+'">'+esc(label)+'</a>').join('')+'</div>').join(''));
  // Fine menu has three entries rather than the five inventory entries.
  document.querySelector('#ctMenumulta [data-ct-view="reconciliation"]').dataset.ctView='sheets';
